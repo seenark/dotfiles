@@ -1,4 +1,4 @@
-setupVersion: 2
+setupVersion: 3
 modelRoles:
   plan: anthropic/claude-opus-5-5:high
   commit: openai-codex/gpt-6-luna:low
@@ -84,3 +84,5 @@ retry:
   fallbackChains:
     pstack-panel-a: []
     pstack-panel-b: []
+update:
+  auto: false

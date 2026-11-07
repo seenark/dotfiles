@@ -351,13 +351,13 @@
     },
     // Agent
     "agent_servers": {
-        "opencode": {
+        "claude-acp": {
+            "default_config_options": {
+                "mode": "bypassPermissions",
+                "effort": "medium",
+                "model": "sonnet"
+            },
             "type": "registry"
-        },
-        "OpenCode": {
-            "type": "custom",
-            "command": "opencode",
-            "args": ["acp"],
-        },
+        }
     },
 }
