@@ -144,3 +144,10 @@ abbr --session --force --quieter zshreload='exec zsh'
     fi
   done
 }
+
+ompb() {
+  if [[ -z "$BW_SESSION" ]] || ! bw unlock --check &>/dev/null; then
+    export BW_SESSION="$(bw unlock --raw)" || return 1
+  fi
+  omp "$@"
+}

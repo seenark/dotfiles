@@ -1,4 +1,4 @@
-setupVersion: 2
+setupVersion: 3
 modelRoles:
   plan: anthropic/claude-opus-5-5:high
   commit: openai-codex/gpt-6-luna:low
@@ -10,8 +10,8 @@ modelRoles:
   advisor: openai-codex/gpt-6.1-sol:xhigh
   smol: anthropic/claude-sonnet-5-5:high
   tiny: openai-codex/gpt-6-luna:medium
-  pstack-panel-a: anthropic/claude-opus-5-5:medium
-  pstack-panel-b: openai-codex/gpt-6.1-sol:medium
+  pstack-panel-a: anthropic/claude-sonnet-5-5:high
+  pstack-panel-b: openai-codex/gpt-6.1-terra:high
 startup:
   quiet: true
 searxng:
@@ -84,3 +84,5 @@ retry:
   fallbackChains:
     pstack-panel-a: []
     pstack-panel-b: []
+update:
+  auto: false
