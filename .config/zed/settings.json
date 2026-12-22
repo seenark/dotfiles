@@ -355,17 +355,13 @@
             "default_config_options": {
                 "mode": "bypassPermissions",
                 "effort": "low",
+                "model": "sonnet",
                 "ultracode": true
             },
             "type": "registry"
         },
         "opencode": {
             "type": "registry"
-        },
-        "OpenCode": {
-            "type": "custom",
-            "command": "opencode",
-            "args": ["acp"],
-        },
+        }
     },
 }
