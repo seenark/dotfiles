@@ -1,17 +1,17 @@
 setupVersion: 3
 modelRoles:
-  plan: anthropic/claude-opus-5-5:high
+  plan: anthropic/claude-opus-5-6:medium
   commit: openai-codex/gpt-6-luna:low
   designer: anthropic/claude-opus-5-5:high
-  slow: anthropic/claude-opus-5-5:high
-  vision: openai-codex/gpt-6-luna:auto
-  default: anthropic/claude-sonnet-5-5:medium
-  task: anthropic/claude-sonnet-5-5:high
-  advisor: openai-codex/gpt-6.1-sol:xhigh
-  smol: anthropic/claude-sonnet-5-5:high
-  tiny: openai-codex/gpt-6-luna:medium
-  pstack-panel-a: anthropic/claude-sonnet-5-5:high
-  pstack-panel-b: openai-codex/gpt-6.1-terra:high
+  slow: anthropic/claude-opus-5-6:high
+  vision: anthropic/claude-sonnet-5-6:low
+  default: anthropic/claude-sonnet-5-6:medium
+  task: anthropic/claude-sonnet-5-6:medium
+  advisor: openai-codex/gpt-6.2-sol:high
+  smol: anthropic/claude-sonnet-5-6:low
+  tiny: anthropic/claude-sonnet-5-6:medium
+  pstack-panel-a: anthropic/claude-sonnet-5-6:medium
+  pstack-panel-b: openai-codex/gpt-6.1-terra:medium
 startup:
   quiet: true
 searxng:
@@ -50,9 +50,19 @@ tui:
   hyperlinks: auto
   tight: false
 display:
-  showTokenUsage: true
   shimmer: kitt
   cacheMissMarker: true
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
 showHardwareCursor: true
 task:
   showResolvedModelBadge: true
@@ -79,10 +89,14 @@ cycleOrder:
   - task
   - commit
 codexResets:
-  autoRedeem: "no"
+  autoRedeem5h: no
+  autoRedeemWeekly: no
 retry:
   fallbackChains:
     pstack-panel-a: []
     pstack-panel-b: []
 update:
   auto: false
+claudeResets:
+  autoRedeem5h: no
+  autoRedeemWeekly: no

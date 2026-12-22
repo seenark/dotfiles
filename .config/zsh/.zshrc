@@ -145,6 +145,35 @@ abbr --session --force --quieter zshreload='exec zsh'
   done
 }
 
+# per-app macOS key repeat (ApplePressAndHoldEnabled=false); apps pick it up after restart
+keyrepeat() {
+  local action app id name choice
+  local -a rows
+  read "action?Key repeat: [e]nable / [d]isable? " || return
+  case $action in
+    e|enable)
+      read -r "app?Program name: " || return
+      [[ -n $app ]] || return 1
+      id=$(osascript -e 'on run argv' -e 'id of app (item 1 of argv)' -e 'end run' $app) || return 1
+      read -q "?Enable key repeat for $app ($id)? [y/N] " || { print; return 0 }
+      print
+      defaults write $id ApplePressAndHoldEnabled -bool false && print "Enabled. Restart $app."
+      ;;
+    d|disable)
+      for id in ${(f)"$(defaults find ApplePressAndHoldEnabled | awk -F"'" '/^Found /{d=$2} /ApplePressAndHoldEnabled = 0;/{print d}')"}; do
+        name=$(osascript -e 'on run argv' -e 'name of app id (item 1 of argv)' -e 'end run' $id 2>/dev/null) || name=$id
+        rows+="$name"$'\t'"$id"
+      done
+      (( $#rows )) || { print "No program has key repeat enabled."; return 0 }
+      choice=$(print -rl -- $rows | fzf --prompt="Disable key repeat> " --height=~50% --layout=reverse --border) || return 0
+      id=${choice##*$'\t'}
+      # delete rather than write true: restores the macOS default
+      defaults delete $id ApplePressAndHoldEnabled && print "Disabled. Restart ${choice%%$'\t'*}."
+      ;;
+    *) print -u2 "keyrepeat: answer e or d"; return 1 ;;
+  esac
+}
+
 ompb() {
   if [[ -z "$BW_SESSION" ]] || ! bw unlock --check &>/dev/null; then
     export BW_SESSION="$(bw unlock --raw)" || return 1

@@ -273,7 +273,7 @@
         "blinking": "terminal_controlled",
         "cursor_shape": "block",
         "shell": {
-            "program": "/opt/homebrew/bin/fish",
+            "program": "/bin/zsh",
         },
         "font_family": "MonaspiceNe Nerd Font",
         "font_size": 18.0,
@@ -351,6 +351,14 @@
     },
     // Agent
     "agent_servers": {
+        "claude-acp": {
+            "default_config_options": {
+                "mode": "bypassPermissions",
+                "effort": "low",
+                "ultracode": true
+            },
+            "type": "registry"
+        },
         "opencode": {
             "type": "registry"
         },
