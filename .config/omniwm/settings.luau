@@ -657,11 +657,11 @@ local settings: OmniWMSettings = {
             id = "focusMonitorLast",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Command+Left Arrow",
             id = "moveWorkspaceToMonitor.left",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Command+Right Arrow",
             id = "moveWorkspaceToMonitor.right",
         },
         {
