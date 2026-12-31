@@ -30,3 +30,9 @@
 .config/zsh/.zcompdump*
 # /etc/zshrc puts HISTFILE in $ZDOTDIR, i.e. inside this public repo
 .config/zsh/.zsh_history
+
+# OmniWM: track user-owned files only; the rest is generated or installed by the app
+.config/omniwm/**
+!.config/omniwm/settings.luau
+!.config/omniwm/shell/
+!.config/omniwm/shell/shell.luau
